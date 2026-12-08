@@ -1,0 +1,6 @@
+{
+  "name": "VÉRON — Contemporary Apparel House",
+  "description": "Minimalist contemporary fashion storefront for men and women featuring tailored outerwear, knitwear, and editorial collections with synced bags and order history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,495 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile storing account metadata and optional default shipping details. Strictly isolated to the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Customer display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Customer email address.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL from Google Auth.",
+          "maxLength": 500
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional saved phone number.",
+          "maxLength": 32
+        },
+        "defaultAddress": {
+          "type": "string",
+          "description": "Optional saved street address.",
+          "maxLength": 200
+        },
+        "defaultCity": {
+          "type": "string",
+          "description": "Optional saved shipping city.",
+          "maxLength": 80
+        },
+        "defaultPostalCode": {
+          "type": "string",
+          "description": "Optional saved postal code.",
+          "maxLength": 24
+        },
+        "defaultCountry": {
+          "type": "string",
+          "description": "Optional saved shipping country.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Fashion catalog garment stored in Firestore with Storage-hosted or curated imagery. Publicly readable when active; writable exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Product identifier matching document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe product slug.",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Garment title.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["women", "men"],
+          "description": "Gender category."
+        },
+        "subcategory": {
+          "type": "string",
+          "enum": ["Outerwear", "Tailoring", "Knitwear", "Trousers", "Skirts"],
+          "description": "Garment subcategory."
+        },
+        "collection": {
+          "type": "string",
+          "description": "Seasonal collection label.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in USD."
+        },
+        "stock": {
+          "type": "number",
+          "description": "Inventory count."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether garment is published in storefront."
+        },
+        "isNewArrival": {
+          "type": "boolean",
+          "description": "Marks garment in New Arrivals."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Marks garment in Featured showcase."
+        },
+        "isTrending": {
+          "type": "boolean",
+          "description": "Marks garment in Trending collection."
+        },
+        "tag": {
+          "type": "string",
+          "description": "Optional quiet editorial label.",
+          "maxLength": 40
+        },
+        "material": {
+          "type": "string",
+          "description": "Fabric composition.",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "fit": {
+          "type": "string",
+          "description": "Silhouette fit description.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "origin": {
+          "type": "string",
+          "description": "Atelier origin.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "description": "Editorial description.",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Bounded list (1-5) of available garment sizes."
+        },
+        "colorNames": {
+          "type": "array",
+          "description": "Bounded list (1-6) of color names."
+        },
+        "colorHexes": {
+          "type": "array",
+          "description": "Bounded list (1-6) of color hex codes."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "Bounded list (1-6) of product photography URLs."
+        },
+        "details": {
+          "type": "array",
+          "description": "Bounded list (1-8) of garment details."
+        },
+        "care": {
+          "type": "array",
+          "description": "Bounded list (1-6) of care instructions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "name",
+        "category",
+        "subcategory",
+        "collection",
+        "price",
+        "stock",
+        "isActive",
+        "isNewArrival",
+        "isFeatured",
+        "isTrending",
+        "tag",
+        "material",
+        "fit",
+        "origin",
+        "description",
+        "sizes",
+        "colorNames",
+        "colorHexes",
+        "imageUrls",
+        "details",
+        "care",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Individual line item in a user's persistent shopping bag subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["women", "men"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "size": {
+          "type": "string",
+          "enum": ["XS", "S", "M", "L", "XL"]
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "productId",
+        "productName",
+        "category",
+        "price",
+        "size",
+        "color",
+        "image",
+        "quantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved garment reference in a user's wishlist subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "productId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer checkout order with status tracking and optional Firebase Storage payment receipt URL. Isolated to owning customer and admins.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^VRN-[0-9]{6}$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "shippingCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "shippingPostalCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "shippingCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["razorpay", "card", "cod", "bank_transfer"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "submitted", "paid", "verified"]
+        },
+        "paymentReference": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "paymentReceiptUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "paymentReceiptName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "itemSummaries": {
+          "type": "array"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "promoCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["processing", "confirmed", "shipped", "delivered", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "shippingCity",
+        "shippingPostalCode",
+        "shippingCountry",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentReference",
+        "paymentReceiptUrl",
+        "paymentReceiptName",
+        "trackingNumber",
+        "itemSummaries",
+        "itemCount",
+        "subtotal",
+        "discount",
+        "shippingFee",
+        "total",
+        "promoCode",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Trusted admin allowlist documents managed server-side / console-only."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Live catalog of garments with Storage-hosted or editorial imagery."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and saved shipping preferences."
+    },
+    "/users/{userId}/cartItems/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Persistent shopping bag items owned by the parent user."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Saved wishlist references owned by the parent user."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with fulfillment status tracking and optional payment proof URL."
+    }
+  }
+}
